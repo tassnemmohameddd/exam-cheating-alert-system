@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+
+# Never commit Firebase credentials
+firebase_service_account*.json
+
+# Local runtime artifacts
+desktop_app/alerts/screenshots/*
+!desktop_app/alerts/screenshots/.gitkeep
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,87 @@
+HOW TO RUN: Exam Cheating Alert System
+========================================
+(Follow these steps in order, every time you set up the project fresh)
+
+
+STEP 1 - Open a terminal in the project folder
+------------------------------------------------
+Open the folder that contains "desktop_app", "requirements.txt", etc.
+Open a terminal (Command Prompt) inside that exact folder.
+
+
+STEP 2 - Create and activate a virtual environment
+------------------------------------------------
+Run:
+
+    python -m venv venv
+    venv\Scripts\activate
+
+You'll know it worked because the terminal prompt will now start with (venv).
+IMPORTANT: You must activate it every single time you open a new terminal.
+If the prompt does NOT show (venv) at the start, none of the installed
+packages will be found and the app will fail with errors like
+"ModuleNotFoundError".
+
+
+STEP 3 - Install all required packages
+------------------------------------------------
+Run:
+
+    pip install -r requirements.txt
+
+This installs everything the project needs: opencv-python, ultralytics,
+firebase-admin, numpy, etc. You only need to do this once per venv,
+but it's safe to run again any time (it will just say "already satisfied"
+for anything already installed).
+
+
+STEP 4 - Place the trained model
+------------------------------------------------
+Make sure the trained model file is here:
+
+    desktop_app/models/best.pt
+
+If it isn't there yet, see model_training/README_TRAINING.md for how to
+train it on Kaggle and download it.
+
+
+STEP 5 (OPTIONAL) - Set up Firebase
+------------------------------------------------
+This step is optional. The app works fully without it (it just runs in
+"local only" mode and won't sync alerts to the cloud).
+
+If you want Firebase Firestore enabled, see firebase_setup_guide.md for the
+full walkthrough. Short version:
+
+  1. Go to https://console.firebase.google.com and open your project.
+  2. In the left sidebar: Project Settings (gear icon) > Service accounts.
+  3. Click "Generate new private key" - a .json file will download.
+  4. Rename that downloaded file to exactly:
+
+         firebase_service_account.json
+
+  5. Place it in the project's ROOT folder - the same folder as
+     "desktop_app" and "requirements.txt" (NOT inside any subfolder).
+
+  Note: Firebase Storage (for uploading screenshots online) requires
+  upgrading to the paid "Blaze" plan. If you skip that, screenshots
+  will just stay saved locally on your computer, which is fine.
+
+
+STEP 6 - Run the app
+------------------------------------------------
+Make sure your terminal still shows (venv) at the start of the prompt,
+then run:
+
+    python desktop_app/main.py
+
+The app window should open. At the top it will show whether the model is
+loaded and whether Firebase is connected or running in local-only mode -
+both are fine, local-only just means no cloud sync.
+
+
+QUICK REFERENCE - every time you come back to work on the project
+------------------------------------------------
+    cd "path\to\exam_cheating_alert_system"
+    venv\Scripts\activate
+    python desktop_app/main.py
